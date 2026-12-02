@@ -92,7 +92,27 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<script>
+/* ปลดล็อกเสียงบนเบราว์เซอร์ที่บล็อก autoplay (Brave, Safari, มือถือ): resume AudioContext ภายในเหตุการณ์คลิก/แตะ/กดปุ่มโดยตรง */
+(function () {
+	var AC = window.AudioContext || window.webkitAudioContext;
+	if (!AC) return;
+	var ctxs = [];
+	function Wrapped() { var c = Reflect.construct(AC, arguments); ctxs.push(c); return c; }
+	Wrapped.prototype = AC.prototype;
+	window.AudioContext = Wrapped;
+	if (window.webkitAudioContext) window.webkitAudioContext = Wrapped;
+	function unlock() {
+		for (var i = 0; i < ctxs.length; i++) {
+			if (ctxs[i].state !== "running" && ctxs[i].state !== "closed") ctxs[i].resume();
+		}
+	}
+	["pointerdown", "pointerup", "mousedown", "touchstart", "touchend", "keydown", "click"].forEach(function (e) {
+		window.addEventListener(e, unlock, true);
+	});
+	document.addEventListener("visibilitychange", function () { if (!document.hidden) unlock(); });
+})();
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
