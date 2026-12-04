@@ -95,6 +95,7 @@ body {
 <script>
 /* ปลดล็อกเสียงบนเบราว์เซอร์ที่บล็อก autoplay (Brave, Safari, มือถือ): resume AudioContext ภายในเหตุการณ์คลิก/แตะ/กดปุ่มโดยตรง */
 (function () {
+	document.addEventListener("DOMContentLoaded", function () { document.title = "คัมภีร์คืนฝน"; });
 	var AC = window.AudioContext || window.webkitAudioContext;
 	if (!AC) return;
 	var ctxs = [];
@@ -131,7 +132,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":29323804,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81255228,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
