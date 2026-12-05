@@ -1,0 +1,11 @@
+// ตัวล้าง service worker เก่า: เกมย้ายไป https://jamennm.itch.io/khamphi-khuen-fon
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    const ks = await caches.keys();
+    await Promise.all(ks.map(function (k) { return caches.delete(k); }));
+    await self.registration.unregister();
+    const cs = await self.clients.matchAll({ type: 'window' });
+    cs.forEach(function (c) { c.navigate(c.url); });
+  })());
+});

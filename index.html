@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คัมภีร์คืนฝน ย้ายบ้านแล้ว</title>
+<meta http-equiv="refresh" content="6; url=https://jamennm.itch.io/khamphi-khuen-fon">
+<link rel="canonical" href="https://jamennm.itch.io/khamphi-khuen-fon">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#0b1020;color:#e8dcc0;font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;text-align:center}
+  .box{max-width:520px;padding:32px 24px;border:2px solid #c9a24f;border-radius:12px;background:#141b2e}
+  h1{color:#e0b25a;font-size:30px;margin:0 0 12px}
+  p{font-size:18px;line-height:1.6;margin:10px 0}
+  a.btn{display:inline-block;margin-top:14px;padding:12px 26px;background:#8c1f24;color:#fff3d6;
+        border:2px solid #e0b25a;border-radius:8px;font-size:20px;text-decoration:none}
+  small{display:block;margin-top:18px;color:#a99f88;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>คัมภีร์คืนฝน ย้ายบ้านแล้ว</h1>
+  <p>เกมย้ายไปเล่นที่ itch.io ภาพคมชัดเต็มที่และอัปเดตเร็วกว่าเดิม</p>
+  <p>กำลังพาไปใน 6 วินาที…</p>
+  <a class="btn" href="https://jamennm.itch.io/khamphi-khuen-fon">ไปเล่นที่ itch.io</a>
+  <small>หมายเหตุ: เบราว์เซอร์เก็บเซฟแยกตามเว็บ เซฟของเว็บเดิมจึงไม่ตามไปที่หน้าใหม่<br>ผู้เล่นบนมือถือ (APK) ไม่ได้รับผลกระทบ</small>
+</div>
+<script>
+  // ล้างตัวเกมเก่าที่เบราว์เซอร์เคยติดตั้งไว้ (PWA) ไม่ให้เปิดเวอร์ชันเก่าค้าง
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+  }
+  if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); }
+</script>
+</body>
+</html>
